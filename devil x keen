@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>devil x kevn breakup timer</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #000;
+        color: #fff;
+        font-family: Arial, Helvetica, sans-serif;
+        text-align: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    #countdown {
+        font-size: 3rem;
+        margin-top: 30vh;
+        position: relative;
+        z-index: 2;
+    }
+
+    #endDate {
+        margin-top: 10px;
+        font-size: 1.2rem;
+        opacity: 0.8;
+        z-index: 2;
+        position: relative;
+    }
+
+    .bubble {
+        position: absolute;
+        bottom: -100px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 50%;
+        filter: blur(8px);
+        animation: rise 10s infinite ease-in;
+    }
+
+    @keyframes rise {
+        0% {
+            transform: translateY(0) scale(1);
+            opacity: 0;
+        }
+        50% {
+            opacity: 0.3;
+        }
+        100% {
+            transform: translateY(-110vh) scale(1.5);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div id="countdown">Loading...</div>
+<div id="endDate"></div>
+
+<script>
+// Set countdown to 7 days + 6 hours from NOW
+const targetDate = new Date(Date.now() + (7 * 24 + 6) * 60 * 60 * 1000);
+
+document.getElementById("endDate").innerHTML =
+    "Ends on: " + targetDate.toLocaleDateString(undefined, {
+        month: "long",
+        day: "numeric"
+    });
+
+function updateCountdown() {
+    const now = new Date();
+    const diff = targetDate - now;
+
+    if (diff <= 0) {
+        document.getElementById("countdown").innerHTML = "Time's up 💔";
+        return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / (1000 * 60)) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("countdown").innerHTML =
+        `${days}d ${hours}hr ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+function createBubble() {
+    const bubble = document.createElement("div");
+    bubble.classList.add("bubble");
+    const size = Math.random() * 80 + 20;
+    bubble.style.width = size + "px";
+    bubble.style.height = size + "px";
+    bubble.style.left = Math.random() * 100 + "vw";
+    bubble.style.animationDuration = Math.random() * 8 + 6 + "s";
+    document.body.appendChild(bubble);
+
+    setTimeout(() => bubble.remove(), 15000);
+}
+
+setInterval(createBubble, 600);
+</script>
+
+</body>
+</html>
